@@ -591,14 +591,26 @@
   }
   .submit-btn:hover{ background:#4C8CC6; transform:translateY(-1px); }
   .form-note{ font-size:12.5px; color:#7A8EA8; margin-top:4px; }
-  .form-success{
+  .form-feedback{
     display:none;
     margin-top:14px;
+    padding:12px 14px;
+    border-radius:2px;
     font-size:14px;
-    color:var(--blue-200);
     font-family:var(--mono);
+    border:1px solid transparent;
   }
-  .form-success.show{ display:block; }
+  .form-feedback.show{ display:block; }
+  .form-feedback.success{
+    color:#D9ECFF;
+    background:rgba(62, 124, 177, 0.16);
+    border-color:rgba(124, 180, 230, 0.35);
+  }
+  .form-feedback.error{
+    color:#FFD8D8;
+    background:rgba(180, 72, 72, 0.16);
+    border-color:rgba(230, 124, 124, 0.35);
+  }
 
   /* ---------- FOOTER ---------- */
   footer{
@@ -729,7 +741,7 @@
             <line x1="0" y1="140" x2="420" y2="140"/>
             <line x1="0" y1="190" x2="420" y2="190"/>
           </g>
-          <path class="chart-fill" d="M0,190 C60,185/plugins/design 90,175 120,160 C160,140 180,130 210,110 C250,86 270,80 300,60 C340,36 360,30 400,14 L420,10 L420,220 L0,220 Z" fill="url(#chartGrad)"/>
+          <path class="chart-fill" d="M0,190 C60,185 90,175 120,160 C160,140 180,130 210,110 C250,86 270,80 300,60 C340,36 360,30 400,14 L420,10 L420,220 L0,220 Z" fill="url(#chartGrad)"/>
           <path class="chart-line" d="M0,190 C60,185 90,175 120,160 C160,140 180,130 210,110 C250,86 270,80 300,60 C340,36 360,30 400,14 L420,10"/>
           <circle class="chart-dot" cx="420" cy="10" r="4" fill="#3E7CB1"/>
           <text class="chart-today chart-dot" x="336" y="0" dy="-8">hoje</text>
@@ -882,7 +894,15 @@
         </div>
       </div>
 
-      <form class="contact-form reveal" id="contactForm">
+      <form
+        class="contact-form reveal"
+        id="contactForm"
+        action="https://formsubmit.co/ajax/lucas.quaresma@portfel.com.br"
+        method="POST"
+        accept-charset="UTF-8">
+        <input type="hidden" name="_subject" value="Novo contato pelo site">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
         <div class="field">
           <label for="name">Nome</label>
           <input type="text" id="name" name="name" required placeholder="Seu nome completo">
@@ -897,7 +917,7 @@
         </div>
         <button type="submit" class="submit-btn">Solicitar conversa inicial</button>
         <p class="form-note">Suas informações são usadas apenas para retorno de contato.</p>
-        <p class="form-success" id="formSuccess">Recebido — Lucas retorna em até 1 dia útil.</p>
+        <p class="form-feedback success" id="formSuccess"></p>
       </form>
     </div>
   </section>
@@ -949,14 +969,35 @@
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
 
-  // contact form (demo — no backend wired up)
-  const form = document.getElementById('contactForm');
-  const success = document.getElementById('formSuccess');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    success.classList.add('show');
-    form.reset();
+  // ===============================
+// FORMULÁRIO DE CONTATO
+// ===============================
+const form = document.getElementById("contactForm");
+const feedback = document.getElementById("formSuccess");
+
+if (form) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    feedback.className="form-feedback show";
+    feedback.textContent="Enviando mensagem...";
+    try{
+      const response=await fetch(form.action,{
+        method:"POST",
+        body:new FormData(form),
+        headers:{Accept:"application/json"}
+      });
+      const result=await response.json();
+      if(!response.ok) throw new Error(result.message||"Erro");
+      feedback.className="form-feedback success show";
+      feedback.textContent="Mensagem enviada com sucesso! Entraremos em contato em breve.";
+      form.reset();
+    }catch(e){
+      console.error(e);
+      feedback.className="form-feedback error show";
+      feedback.textContent="Não foi possível enviar sua mensagem. Tente novamente mais tarde.";
+    }
   });
+}
 </script>
 
 </body>
