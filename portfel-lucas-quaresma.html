@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas Quaresma, CFP® | Planejamento Financeiro Pessoal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#071A33;
+    --navy-900:#0A2647;
+    --blue-700:#1C4E8C;
+    --blue-500:#3E7CB1;
+    --blue-200:#C7DAF0;
+    --blue-100:#EAF1FA;
+    --paper:#F7F9FC;
+    --white:#FFFFFF;
+    --ink:#12233D;
+    --slate:#5B6B82;
+    --line:#DDE6F2;
+
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  h1,h2,h3{
+    font-family:var(--display);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--navy-900);
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blue-500);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--blue-500);
+    display:inline-block;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(255,255,255,0.0);
+    transition:background 0.35s ease, box-shadow 0.35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:22px;
+    letter-spacing:0.02em;
+    color:var(--navy-900);
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+  }
+  .logo span{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:400;
+    color:var(--blue-500);
+    letter-spacing:0.08em;
+  }
+  header.scrolled .logo, header.scrolled .nav-links a, header.scrolled .hamburger span{
+    color:var(--navy-900);
+  }
+  .logo, .nav-links a, .hamburger span{ color:var(--white); }
+  header:not(.scrolled) .logo span{ color:var(--blue-200); }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+    font-size:14.5px;
+    font-weight:500;
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+    opacity:0.92;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0; height:1.5px;
+    background:currentColor;
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+
+  .cta-btn{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14px;
+    padding:11px 22px;
+    border-radius:2px;
+    background:var(--blue-700);
+    color:var(--white) !important;
+    border:1px solid var(--blue-700);
+    transition:background 0.25s ease, transform 0.25s ease, border-color .25s ease;
+    white-space:nowrap;
+  }
+  .cta-btn:hover{ background:var(--navy-900); transform:translateY(-1px); }
+  header:not(.scrolled) .cta-btn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.55);
+  }
+  header:not(.scrolled) .cta-btn:hover{
+    background:rgba(255,255,255,0.12);
+    border-color:var(--white);
+  }
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .hamburger span{
+    width:24px; height:2px;
+    background:var(--white);
+    transition:transform 0.3s ease, opacity 0.3s ease, background .3s ease;
+  }
+  header.scrolled .hamburger span{ background:var(--navy-900); }
+  .hamburger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2){ opacity:0; }
+  .hamburger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{
+    position:fixed;
+    top:0; right:0;
+    height:100vh;
+    width:min(78vw, 340px);
+    background:var(--navy-950);
+    z-index:99;
+    transform:translateX(100%);
+    transition:transform 0.4s cubic-bezier(.65,0,.35,1);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:40px;
+    gap:28px;
+  }
+  .mobile-menu.open{ transform:translateX(0); }
+  .mobile-menu a{
+    color:var(--blue-100);
+    font-size:20px;
+    font-family:var(--display);
+    font-weight:450;
+  }
+  .mobile-menu .cta-btn{
+    margin-top:12px;
+    text-align:center;
+    background:var(--blue-500);
+    border-color:var(--blue-500);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:radial-gradient(ellipse at 78% 18%, #123156 0%, var(--navy-950) 62%);
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    padding-top:120px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:48px;
+    align-items:center;
+    width:100%;
+  }
+  .hero-eyebrow{ color:var(--blue-200); margin-bottom:22px; }
+  .hero-eyebrow::before{ background:var(--blue-200); }
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(34px, 4.6vw, 56px);
+    line-height:1.08;
+    font-weight:600;
+    max-width:14ch;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:450;
+    color:var(--blue-200);
+  }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:17px;
+    color:#B9C8DD;
+    max-width:46ch;
+    font-weight:400;
+  }
+  .hero-actions{
+    margin-top:36px;
+    display:flex;
+    align-items:center;
+    gap:22px;
+    flex-wrap:wrap;
+  }
+  .link-secondary{
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--blue-200);
+    border-bottom:1px solid rgba(199,218,240,0.4);
+    padding-bottom:2px;
+    transition:border-color .25s ease;
+  }
+  .link-secondary:hover{ border-color:var(--blue-200); }
+
+  .hero-credential{
+    margin-top:56px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding-top:26px;
+    border-top:1px solid rgba(255,255,255,0.14);
+    max-width:44ch;
+  }
+  .cfp-badge{
+    flex-shrink:0;
+    width:52px; height:52px;
+    border-radius:50%;
+    border:1.5px solid var(--blue-500);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:500;
+    color:var(--blue-200);
+  }
+  .hero-credential p{
+    font-size:13.5px;
+    color:#9FB2CB;
+  }
+  .hero-credential strong{ color:var(--white); font-weight:600; }
+
+  /* chart signature */
+  .chart-panel{
+    position:relative;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:4px;
+    padding:28px 26px 22px;
+  }
+  .chart-panel .chart-label{
+    display:flex;
+    justify-content:space-between;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:#8FA5C2;
+    margin-bottom:18px;
+    letter-spacing:0.03em;
+  }
+  .chart-panel svg{ width:100%; height:auto; }
+  .chart-line{
+    fill:none;
+    stroke:var(--blue-500);
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-dasharray:900;
+    stroke-dashoffset:900;
+    animation:draw 2.6s cubic-bezier(.4,0,.2,1) 0.4s forwards;
+  }
+  .chart-fill{
+    opacity:0;
+    animation:fadein 1.2s ease 1.8s forwards;
+  }
+  .chart-dot{
+    opacity:0;
+    animation:fadein 0.6s ease 2.6s forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes fadein{ to{ opacity:1; } }
+  .chart-today{
+    font-family:var(--mono);
+    font-size:11px;
+    fill:var(--blue-200);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:108px 0; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{
+    font-size:clamp(26px,3vw,38px);
+    margin-top:16px;
+    line-height:1.18;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--slate);
+    font-size:16px;
+    max-width:52ch;
+  }
+
+  /* divider - echo of the signature line */
+  .thread-divider{
+    width:100%;
+    height:44px;
+    margin:0 auto;
+  }
+  .thread-divider path{
+    fill:none;
+    stroke:var(--blue-200);
+    stroke-width:1.5;
+  }
+
+  /* ---------- STATS ---------- */
+  .stats-band{
+    background:var(--navy-900);
+    padding:64px 0;
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .stat{
+    border-left:1px solid rgba(255,255,255,0.16);
+    padding-left:20px;
+  }
+  .stat .num{
+    font-family:var(--mono);
+    font-size:clamp(24px,2.6vw,32px);
+    color:var(--white);
+    font-weight:500;
+  }
+  .stat .label{
+    margin-top:8px;
+    font-size:13px;
+    color:#9FB2CB;
+    line-height:1.4;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--white);
+    padding:36px 32px;
+    transition:background .3s ease;
+  }
+  .service-card:hover{ background:var(--blue-100); }
+  .service-card .mark{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--blue-500);
+    letter-spacing:0.06em;
+  }
+  .service-card h3{
+    margin-top:18px;
+    font-size:19px;
+    font-weight:600;
+  }
+  .service-card p{
+    margin-top:12px;
+    font-size:14.5px;
+    color:var(--slate);
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{ background:var(--paper); }
+  .process-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .process-item{
+    display:grid;
+    grid-template-columns:88px 1fr;
+    gap:28px;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .process-item:last-child{ border-bottom:1px solid var(--line); }
+  .process-item .step-num{
+    font-family:var(--mono);
+    font-size:15px;
+    color:var(--blue-500);
+    padding-top:4px;
+  }
+  .process-item h3{
+    font-size:20px;
+    font-weight:600;
+  }
+  .process-item p{
+    margin-top:10px;
+    color:var(--slate);
+    font-size:15px;
+    max-width:56ch;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about-portrait{
+    aspect-ratio:4/5;
+    background:linear-gradient(155deg, var(--navy-900), var(--blue-700));
+    border-radius:4px;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    padding:26px;
+    overflow:hidden;
+  }
+  .about-portrait::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 46px);
+  }
+  .about-portrait .tag{
+    position:relative;
+    color:var(--white);
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.04em;
+  }
+  .about-portrait .tag strong{
+    display:block;
+    font-family:var(--display);
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .about-body h3{
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--blue-500);
+    font-family:var(--mono);
+    font-weight:500;
+  }
+  .about-body h2{
+    margin-top:14px;
+    font-size:clamp(24px,2.8vw,32px);
+  }
+  .about-body p{
+    margin-top:20px;
+    color:var(--slate);
+    font-size:16px;
+    max-width:58ch;
+  }
+  .credentials-row{
+    margin-top:28px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .credential-chip{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13.5px;
+    color:var(--navy-900);
+    font-weight:500;
+  }
+  .credential-chip .dot{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--blue-500);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--navy-950);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .contact h2{ color:var(--white); font-size:clamp(26px,3vw,38px); }
+  .contact p.lede{ color:#9FB2CB; margin-top:16px; max-width:44ch; font-size:16px; }
+
+  .contact-info{ margin-top:36px; display:flex; flex-direction:column; gap:18px; }
+  .contact-info a, .contact-info span{
+    display:flex; align-items:center; gap:12px;
+    font-size:15px; color:var(--blue-200);
+  }
+
+  form.contact-form{ display:flex; flex-direction:column; gap:16px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{ font-size:12.5px; font-family:var(--mono); color:#9FB2CB; letter-spacing:0.04em; }
+  .field input, .field textarea{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:2px;
+    padding:12px 14px;
+    color:var(--white);
+    font-family:var(--body);
+    font-size:14.5px;
+    outline:none;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .field input:focus, .field textarea:focus{
+    border-color:var(--blue-500);
+    background:rgba(255,255,255,0.07);
+  }
+  .field textarea{ resize:vertical; min-height:96px; }
+  .submit-btn{
+    margin-top:6px;
+    align-self:flex-start;
+    background:var(--blue-500);
+    color:var(--white);
+    border:1px solid var(--blue-500);
+    padding:13px 28px;
+    font-weight:600;
+    font-size:14.5px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .submit-btn:hover{ background:#4C8CC6; transform:translateY(-1px); }
+  .form-note{ font-size:12.5px; color:#7A8EA8; margin-top:4px; }
+  .form-success{
+    display:none;
+    margin-top:14px;
+    font-size:14px;
+    color:var(--blue-200);
+    font-family:var(--mono);
+  }
+  .form-success.show{ display:block; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy-950);
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding:32px 0;
+  }
+  .footer-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .footer-row .logo{ font-size:17px; }
+  .footer-row .logo span{ color:var(--blue-200); }
+  .footer-legal{
+    font-size:12.5px;
+    color:#6E82A0;
+    max-width:52ch;
+    text-align:right;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- FOCUS ---------- */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--blue-500);
+    outline-offset:3px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px){
+    .stats-grid{ grid-template-columns:repeat(2,1fr); gap:32px 24px; }
+    .stat:nth-child(3){ border-left:1px solid rgba(255,255,255,0.16); }
+    .stat{ padding-top:16px; }
+    .about{ grid-template-columns:1fr; }
+    .about-portrait{ aspect-ratio:16/9; max-width:420px; }
+  }
+
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .hamburger{ display:flex; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .chart-panel{ order:-1; max-width:460px; }
+    .services-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; gap:44px; }
+  }
+
+  @media (max-width: 560px){
+    .container{ padding:0 22px; }
+    section{ padding:76px 0; }
+    .nav-wrap{ padding:18px 22px; }
+    .stats-grid{ grid-template-columns:1fr 1fr; }
+    .process-item{ grid-template-columns:1fr; gap:8px; }
+    .footer-row{ flex-direction:column; align-items:flex-start; }
+    .footer-legal{ text-align:left; }
+    .hero{ padding-top:104px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="nav-wrap">
+    <a href="#top" class="logo">Lucas Quaresma<span>PLANEJADOR FINANCEIRO CFP®</span></a>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#metodo">Método</a>
+      <a href="#contato">Contato</a>
+      <a href="#contato" class="cta-btn">Fale com Lucas</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre">Sobre</a>
+  <a href="#especialidades">Especialidades</a>
+  <a href="#metodo">Método</a>
+  <a href="#contato">Contato</a>
+  <a href="#contato" class="cta-btn">Fale com Lucas</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow hero-eyebrow">Planejamento financeiro pessoal</p>
+        <h1>Clareza sobre <em>cada real</em> do seu patrimônio.</h1>
+        <p class="lede">Consultoria financeira independente para quem quer decidir com informação, não com pressa. Sem produtos empurrados, sem comissão escondida — só um plano feito para a sua vida.</p>
+        <div class="hero-actions">
+          <a href="#contato" class="cta-btn">Agendar conversa inicial</a>
+          <a href="#metodo" class="link-secondary">Como funciona o processo →</a>
+        </div>
+        <div class="hero-credential">
+          <div class="cfp-badge">CFP®</div>
+          <p><strong>Lucas Quaresma</strong> é Planejador Financeiro certificado CFP® pela Planejar, atuando de forma independente.</p>
+        </div>
+      </div>
+
+      <div class="chart-panel reveal in">
+        <div class="chart-label">
+          <span>PATRIMÔNIO PLANEJADO</span>
+          <span>XX ANOS</span>
+        </div>
+        <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3E7CB1" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#3E7CB1" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+            <line x1="0" y1="40" x2="420" y2="40"/>
+            <line x1="0" y1="90" x2="420" y2="90"/>
+            <line x1="0" y1="140" x2="420" y2="140"/>
+            <line x1="0" y1="190" x2="420" y2="190"/>
+          </g>
+          <path class="chart-fill" d="M0,190 C60,185/plugins/design 90,175 120,160 C160,140 180,130 210,110 C250,86 270,80 300,60 C340,36 360,30 400,14 L420,10 L420,220 L0,220 Z" fill="url(#chartGrad)"/>
+          <path class="chart-line" d="M0,190 C60,185 90,175 120,160 C160,140 180,130 210,110 C250,86 270,80 300,60 C340,36 360,30 400,14 L420,10"/>
+          <circle class="chart-dot" cx="420" cy="10" r="4" fill="#3E7CB1"/>
+          <text class="chart-today chart-dot" x="336" y="0" dy="-8">hoje</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-band">
+    <div class="container stats-grid">
+      <div class="stat reveal">
+        <div class="num">XX</div>
+        <div class="label">anos atuando com planejamento financeiro pessoal</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">XX+</div>
+        <div class="label">famílias e profissionais acompanhados</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">CFP®</div>
+        <div class="label">certificação Planejar, padrão internacional FPSB</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">100%</div>
+        <div class="label">honorário — sem comissão sobre produtos indicados</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESPECIALIDADES -->
+  <section id="especialidades">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Especialidades</p>
+        <h2>Um plano só faz sentido se cobrir a sua vida inteira.</h2>
+        <p>Cada frente abaixo se conecta com as outras — por isso o trabalho começa sempre pelo diagnóstico completo, antes de qualquer recomendação.</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <p class="mark">01 · PLANO</p>
+          <h3>Planejamento financeiro pessoal</h3>
+          <p>Organização de orçamento, metas de curto e longo prazo, e a estrutura de patrimônio que sustenta cada uma delas.</p>
+        </div>
+        <div class="service-card">
+          <p class="mark">02 · CARTEIRA</p>
+          <h3>Gestão de investimentos</h3>
+          <p>Alocação alinhada ao seu perfil de risco e horizonte, com revisão periódica — sem depender de produto de banco.</p>
+        </div>
+        <div class="service-card">
+          <p class="mark">03 · FUTURO</p>
+          <h3>Aposentadoria e independência</h3>
+          <p>Projeção de quanto, quando e como acumular para viver do próprio patrimônio, com cenários realistas.</p>
+        </div>
+        <div class="service-card">
+          <p class="mark">04 · PROTEÇÃO</p>
+          <h3>Seguros e sucessão</h3>
+          <p>Cobertura de riscos reais da sua fase de vida e planejamento sucessório para proteger quem depende de você.</p>
+        </div>
+        <div class="service-card">
+          <p class="mark">05 · TRIBUTOS</p>
+          <h3>Eficiência fiscal</h3>
+          <p>Estrutura de investimentos e declarações pensada para reduzir o peso tributário dentro da lei.</p>
+        </div>
+        <div class="service-card">
+          <p class="mark">06 · EMPRESA</p>
+          <h3>Pessoa física e jurídica</h3>
+          <p>Para sócios e autônomos: organização entre finanças da empresa e finanças pessoais, sem misturar as duas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section id="metodo" class="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Método</p>
+        <h2>Quatro etapas, na ordem em que fazem sentido.</h2>
+        <p>Nenhuma recomendação é feita antes da terceira etapa — o diagnóstico vem sempre primeiro.</p>
+      </div>
+      <div class="process-list reveal">
+        <div class="process-item">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Diagnóstico</h3>
+            <p>Levantamento completo de receitas, patrimônio, dívidas e objetivos. É a etapa mais longa — e a mais importante.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Plano</h3>
+            <p>Um plano financeiro por escrito, com metas numéricas e prazos claros — não um relatório genérico.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Implementação</h3>
+            <p>Execução das recomendações junto com você, nas instituições que você já usa ou nas que fizerem mais sentido.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Acompanhamento</h3>
+            <p>Revisões trimestrais para ajustar o plano conforme a vida — e o mercado — mudam.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="container about">
+      <div class="about-portrait reveal">
+        <div class="tag">
+          <strong>Lucas Quaresma</strong>
+          Planejador Financeiro CFP®
+        </div>
+      </div>
+      <div class="about-body reveal">
+        <h3>Sobre o consultor</h3>
+        <h2>Um plano só é bom se você entender cada linha dele.</h2>
+        <p>Lucas Quaresma é Planejador Financeiro certificado CFP® e atua há XX anos ajudando famílias e profissionais a organizar patrimônio, investimentos e metas de longo prazo. O trabalho é remunerado por honorário — o que significa que a recomendação nunca depende de qual produto paga mais comissão.</p>
+        <div class="credentials-row">
+          <div class="credential-chip"><span class="dot"></span>Certificação CFP® — Planejar / FPSB</div>
+          <div class="credential-chip"><span class="dot"></span>Consultor de valores mobiliários</div>
+          <div class="credential-chip"><span class="dot"></span>Planejador financeiro independente</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="contact">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <p class="eyebrow" style="color:var(--blue-200);">Contato</p>
+        <h2>Vamos começar pelo diagnóstico.</h2>
+        <p class="lede">A primeira conversa é sem custo e sem compromisso — serve para entender se faz sentido seguirmos juntos.</p>
+        <div class="contact-info">
+          <a href="mailto:lucas.quaresma@portfel.com.br">lucas.quaresma@portfel.com.br</a>
+          <a href="tel:+5521967434106">+55 (21) 96743-4106</a>
+          <span>Rio de Janeiro — atendimento também remoto</span>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <div class="field">
+          <label for="name">Nome</label>
+          <input type="text" id="name" name="name" required placeholder="Seu nome completo">
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required placeholder="voce@email.com">
+        </div>
+        <div class="field">
+          <label for="message">O que você gostaria de organizar primeiro?</label>
+          <textarea id="message" name="message" placeholder="Ex.: aposentadoria, investimentos, organização geral..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Solicitar conversa inicial</button>
+        <p class="form-note">Suas informações são usadas apenas para retorno de contato.</p>
+        <p class="form-success" id="formSuccess">Recebido — Lucas retorna em até 1 dia útil.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <a href="#top" class="logo">Lucas Quaresma<span>PLANEJADOR FINANCEIRO CFP®</span></a>
+    <p class="footer-legal">Lucas Quaresma — CFP®. Conteúdo educacional, não constitui recomendação de investimento.</p>
+  </div>
+</footer>
+
+<script>
+  // header background on scroll
+  const header = document.getElementById('site-header');
+  const onScroll = () => {
+    if (window.scrollY > 24) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // mobile menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // contact form (demo — no backend wired up)
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    success.classList.add('show');
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
